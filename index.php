@@ -56,9 +56,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
  
     if (empty($errores)) {
         $password_segura = password_hash($password, PASSWORD_DEFAULT);
+        session_start();
+        $_SESSION["usuario"] = $nombre;
+        $_SESSION["correo"] = $correo;  
+        header("Location: inicio.php");
+        exit();
         $exito = true;
-        $nombre = "";
-        $correo = "";
+        
     }
 
 }
